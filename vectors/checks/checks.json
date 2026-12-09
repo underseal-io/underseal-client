@@ -1,0 +1,426 @@
+{
+ "about": "The one list of server-key-file and request-body checks (PROTOCOL.md section 16). Each refusal is '<code>: <message>' (sometimes plus ' (<detail>)'), and JSON errors carry \"check\": \"<code>\". Checks run in this order; the first that fails is reported. tools/check.py and `underseal check` implement them and are tested against the cases below (the server key cases are built in internal/ckks/check_test.go). Cases: a base file, byte splices [start, end, replacement hex] applied in order, and the code it must fail with (null: passes).",
+ "checks": [
+  {
+   "code": "key_size",
+   "file": "server key",
+   "message": "the server key is not the plan's size (GET /api/plan key_bytes)"
+  },
+  {
+   "code": "key_header",
+   "file": "server key",
+   "message": "the server key does not start with the plan's u32 LE header length and a JSON frames header {v, meta, arrays}"
+  },
+  {
+   "code": "key_version",
+   "file": "server key",
+   "message": "the frames version is not 1"
+  },
+  {
+   "code": "key_preset",
+   "file": "server key",
+   "message": "the key's preset is not the plan's"
+  },
+  {
+   "code": "key_id",
+   "file": "server key",
+   "message": "key_id is not 16 lowercase hex characters"
+  },
+  {
+   "code": "key_steps",
+   "file": "server key",
+   "message": "the keys are not the plan's (rot_levels steps and relin, in the plan's order)"
+  },
+  {
+   "code": "key_layout",
+   "file": "server key",
+   "message": "a key's galois, top, rows, digits or n_digits, or the response key's n_digits, is not the plan's"
+  },
+  {
+   "code": "key_seed",
+   "file": "server key",
+   "message": "a seed is not 64 lowercase hex characters"
+  },
+  {
+   "code": "key_arrays",
+   "file": "server key",
+   "message": "the arrays are not one |u1 array per digit of its rows' packed size (prime bit widths x N / 8)"
+  },
+  {
+   "code": "key_spelling",
+   "file": "server key",
+   "message": "the header is not spelled as Python's json.dumps writes it (', ' and ': ' separators, field order, ASCII escapes)"
+  },
+  {
+   "code": "key_residue",
+   "file": "server key",
+   "message": "a packed value is not below its prime"
+  },
+  {
+   "code": "key_set",
+   "file": "device start",
+   "message": "the key set is not the plan's (GET /api/plan key_set)"
+  },
+  {
+   "code": "key_upload",
+   "file": "key ready",
+   "message": "the uploaded key does not match its declared size and CRC32C; upload again"
+  },
+  {
+   "code": "req_shape",
+   "file": "request",
+   "message": "the body is not [u32 LE length][sealed question][u32 LE length][frames header][ciphertexts]"
+  },
+  {
+   "code": "req_question",
+   "file": "request",
+   "message": "the sealed question is not 1682 bytes to 1 MiB, or does not open to {model?, questions}"
+  },
+  {
+   "code": "req_questions",
+   "file": "request",
+   "message": "questions is not 1 to max_questions named questions, or their tokens total over max_schema_question_tokens"
+  },
+  {
+   "code": "req_qname",
+   "file": "request",
+   "message": "a question name is not 1 to 64 characters of A-Z a-z 0-9 _ -"
+  },
+  {
+   "code": "req_qtype",
+   "file": "request",
+   "message": "a question type is not choice, score or noul"
+  },
+  {
+   "code": "req_criteria",
+   "file": "request",
+   "message": "criteria is not 2 to max_options options (choice), 2 to 10 levels (score), or absent or {true, false} texts (noul), or instructions is empty"
+  },
+  {
+   "code": "req_model",
+   "file": "request",
+   "message": "model is not ellie or ellie-<version>"
+  },
+  {
+   "code": "req_header",
+   "file": "request",
+   "message": "the frames header is not one JSON object {v, meta: {k, layout, scans, subset_k, cts}, arrays} with no other fields"
+  },
+  {
+   "code": "req_version",
+   "file": "request",
+   "message": "the frames version is not 1"
+  },
+  {
+   "code": "req_layout",
+   "file": "request",
+   "message": "the layout is not the plan's (GET /api/plan layout)"
+  },
+  {
+   "code": "req_windows",
+   "file": "request",
+   "message": "k is not a ciphertext count of 1 or more (even on hb-digit-v1: 2 ciphertexts a window)"
+  },
+  {
+   "code": "req_subset",
+   "file": "request",
+   "message": "subset_k is not 6 on an hb-trace-v1 request, or is given on another layout"
+  },
+  {
+   "code": "req_scans",
+   "file": "request",
+   "message": "scans is not 2 to 64 ciphertext counts of 1 or more (even on hb-digit-v1) summing to k"
+  },
+  {
+   "code": "req_cts",
+   "file": "request",
+   "message": "the ciphertexts are not ceil(k / windows_per_ct), one array each"
+  },
+  {
+   "code": "req_level",
+   "file": "request",
+   "message": "a ciphertext's level is not the plan's in_level"
+  },
+  {
+   "code": "req_scale",
+   "file": "request",
+   "message": "a ciphertext's scale is not the plan's in_scale"
+  },
+  {
+   "code": "req_seed",
+   "file": "request",
+   "message": "a ciphertext's seed is not 64 lowercase hex characters"
+  },
+  {
+   "code": "req_array",
+   "file": "request",
+   "message": "a ciphertext array is not |u1 of the plan's ct_bytes"
+  },
+  {
+   "code": "req_length",
+   "file": "request",
+   "message": "the body length is not its header's size plus its ciphertexts (Content-Length)"
+  },
+  {
+   "code": "req_residue",
+   "file": "request",
+   "message": "a ciphertext value is not below its prime"
+  }
+ ],
+ "cases": [
+  {
+   "name": "our request",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [],
+   "code": null
+  },
+  {
+   "name": "question length past the body",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     0,
+     4,
+     "88d10200"
+    ]
+   ],
+   "code": "req_shape"
+  },
+  {
+   "name": "a question too short to be sealed",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     0,
+     4,
+     "91060000"
+    ]
+   ],
+   "code": "req_question"
+  },
+  {
+   "name": "header length one past the JSON",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     1800,
+     "81010000"
+    ]
+   ],
+   "code": "req_header"
+  },
+  {
+   "name": "an unknown header field",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     2184,
+     "8c0100007b2276223a20312c20226d657461223a207b226b223a20322c20226c61796f7574223a202268622d64696769742d7631222c2022637473223a205b7b2273656564223a202232656261613966616532313766616133663030383035656664663839346633306361666335313930623565303830383765333963323936333339346239626333222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d2c207b2273656564223a202265356139333562396131333239366436316165353334353039633932313633373936303233303135383532623137333731633064333636613137313036323138222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d5d2c20226578747261223a20317d2c2022617272617973223a205b7b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d2c207b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d5d7d"
+    ]
+   ],
+   "code": "req_header"
+  },
+  {
+   "name": "frames version 2",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1801,
+     1807,
+     "2276223a2032"
+    ]
+   ],
+   "code": "req_version"
+  },
+  {
+   "name": "another layout",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1836,
+     1849,
+     "2268622d64696769742d763922"
+    ]
+   ],
+   "code": "req_layout"
+  },
+  {
+   "name": "no windows",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     2184,
+     "800100007b2276223a20312c20226d657461223a207b226b223a20302c20226c61796f7574223a202268622d64696769742d7631222c2022637473223a205b7b2273656564223a202232656261613966616532313766616133663030383035656664663839346633306361666335313930623565303830383765333963323936333339346239626333222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d2c207b2273656564223a202265356139333562396131333239366436316165353334353039633932313633373936303233303135383532623137333731633064333636613137313036323138222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d5d7d2c2022617272617973223a205b7b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d2c207b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d5d7d"
+    ]
+   ],
+   "code": "req_windows"
+  },
+  {
+   "name": "half a window (odd k)",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     2184,
+     "800100007b2276223a20312c20226d657461223a207b226b223a20312c20226c61796f7574223a202268622d64696769742d7631222c2022637473223a205b7b2273656564223a202232656261613966616532313766616133663030383035656664663839346633306361666335313930623565303830383765333963323936333339346239626333222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d2c207b2273656564223a202265356139333562396131333239366436316165353334353039633932313633373936303233303135383532623137333731633064333636613137313036323138222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d5d7d2c2022617272617973223a205b7b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d2c207b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d5d7d"
+    ]
+   ],
+   "code": "req_windows"
+  },
+  {
+   "name": "a subset_k on hb-digit-v1",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     2184,
+     "8f0100007b2276223a20312c20226d657461223a207b226b223a20322c20226c61796f7574223a202268622d64696769742d7631222c2022637473223a205b7b2273656564223a202232656261613966616532313766616133663030383035656664663839346633306361666335313930623565303830383765333963323936333339346239626333222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d2c207b2273656564223a202265356139333562396131333239366436316165353334353039633932313633373936303233303135383532623137333731633064333636613137313036323138222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d5d2c20227375627365745f6b223a20367d2c2022617272617973223a205b7b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d2c207b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d5d7d"
+    ]
+   ],
+   "code": "req_subset"
+  },
+  {
+   "name": "scans not summing to k",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     2184,
+     "910100007b2276223a20312c20226d657461223a207b226b223a20322c20226c61796f7574223a202268622d64696769742d7631222c2022637473223a205b7b2273656564223a202232656261613966616532313766616133663030383035656664663839346633306361666335313930623565303830383765333963323936333339346239626333222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d2c207b2273656564223a202265356139333562396131333239366436316165353334353039633932313633373936303233303135383532623137333731633064333636613137313036323138222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d5d2c20227363616e73223a205b322c20325d7d2c2022617272617973223a205b7b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d2c207b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d5d7d"
+    ]
+   ],
+   "code": "req_scans"
+  },
+  {
+   "name": "a scan of half a window",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     2184,
+     "910100007b2276223a20312c20226d657461223a207b226b223a20322c20226c61796f7574223a202268622d64696769742d7631222c2022637473223a205b7b2273656564223a202232656261613966616532313766616133663030383035656664663839346633306361666335313930623565303830383765333963323936333339346239626333222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d2c207b2273656564223a202265356139333562396131333239366436316165353334353039633932313633373936303233303135383532623137333731633064333636613137313036323138222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d5d2c20227363616e73223a205b312c20315d7d2c2022617272617973223a205b7b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d2c207b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d5d7d"
+    ]
+   ],
+   "code": "req_scans"
+  },
+  {
+   "name": "one scan",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     2184,
+     "8e0100007b2276223a20312c20226d657461223a207b226b223a20322c20226c61796f7574223a202268622d64696769742d7631222c2022637473223a205b7b2273656564223a202232656261613966616532313766616133663030383035656664663839346633306361666335313930623565303830383765333963323936333339346239626333222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d2c207b2273656564223a202265356139333562396131333239366436316165353334353039633932313633373936303233303135383532623137333731633064333636613137313036323138222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d5d2c20227363616e73223a205b325d7d2c2022617272617973223a205b7b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d2c207b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d5d7d"
+    ]
+   ],
+   "code": "req_scans"
+  },
+  {
+   "name": "more ciphertexts named than sent",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1796,
+     2184,
+     "800100007b2276223a20312c20226d657461223a207b226b223a20342c20226c61796f7574223a202268622d64696769742d7631222c2022637473223a205b7b2273656564223a202232656261613966616532313766616133663030383035656664663839346633306361666335313930623565303830383765333963323936333339346239626333222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d2c207b2273656564223a202265356139333562396131333239366436316165353334353039633932313633373936303233303135383532623137333731633064333636613137313036323138222c20226c6576656c223a2032322c20227363616c65223a20323131333031313731322e393938363637327d5d7d2c2022617272617973223a205b7b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d2c207b226474797065223a20227c7531222c20227368617065223a205b39313236345d7d5d7d"
+    ]
+   ],
+   "code": "req_cts"
+  },
+  {
+   "name": "a ciphertext at another level",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1936,
+     1947,
+     "226c6576656c223a203231"
+    ]
+   ],
+   "code": "req_level"
+  },
+  {
+   "name": "a ciphertext at another scale",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1958,
+     1976,
+     "333131333031313731322e39393836363732"
+    ]
+   ],
+   "code": "req_scale"
+  },
+  {
+   "name": "a seed that is not hex",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     1869,
+     1870,
+     "67"
+    ]
+   ],
+   "code": "req_seed"
+  },
+  {
+   "name": "an array of another size",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     2138,
+     2145,
+     "5b39313236355d"
+    ]
+   ],
+   "code": "req_array"
+  },
+  {
+   "name": "one byte short",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     184711,
+     184712,
+     ""
+    ]
+   ],
+   "code": "req_length"
+  },
+  {
+   "name": "a value above its prime",
+   "file": "checks/request-h16-g20-a31-l22.bin",
+   "plan": "checks/plan-h16-g20-a31-l22.json",
+   "splices": [
+    [
+     2184,
+     2188,
+     "ffffffff"
+    ]
+   ],
+   "code": "req_residue"
+  }
+ ]
+}

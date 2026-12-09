@@ -1,0 +1,11 @@
+Underseal client
+Copyright 2026 Underseal
+
+This product is licensed under the MIT License (LICENSE).
+
+The binaries also contain third-party software, each under its own licence (full texts in THIRD_PARTY_LICENSES):
+- Go standard library: BSD-3-Clause
+- github.com/zalando/go-keyring: MIT (all platforms)
+- github.com/godbus/dbus/v5: BSD-2-Clause (Linux)
+- github.com/danieljoos/wincred: MIT (Windows)
+- golang.org/x/sys: BSD-3-Clause (Windows)

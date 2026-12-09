@@ -1,0 +1,7 @@
+{
+  "name": "underseal",
+  "owner": { "name": "Underseal" },
+  "plugins": [
+    { "name": "underseal", "source": "./plugin", "description": "Checks your prompts and the files Claude reads for sensitive data while they stay encrypted." }
+  ]
+}

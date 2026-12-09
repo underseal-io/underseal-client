@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "underseal": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/server/underseal",
+      "args": ["mcp", "--plugin"],
+      "env": {
+        "UNDERSEAL_API_URL": "${user_config.api_url}"
+      }
+    }
+  }
+}

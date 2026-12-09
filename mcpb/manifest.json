@@ -1,0 +1,36 @@
+{
+  "manifest_version": "0.3",
+  "name": "underseal",
+  "display_name": "Underseal",
+  "version": "1.0.0",
+  "description": "Check a local file for sensitive data when you ask, before you share it. Advisory, not a gate: in Claude Desktop chat, Underseal does not check your messages or attachments (for automatic checks of prompts and file reads, use the Underseal plugin in Claude Code or the Desktop Code tab). The file is encrypted on this device; the server only sees ciphertexts.",
+  "author": { "name": "Underseal" },
+  "license": "MIT",
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/underseal",
+    "mcp_config": {
+      "command": "${__dirname}/server/underseal",
+      "args": ["mcp"],
+      "env": {
+        "UNDERSEAL_API_URL": "${user_config.api_url}"
+      },
+      "platform_overrides": {
+        "win32": { "command": "${__dirname}/server/underseal.exe" }
+      }
+    }
+  },
+  "tools": [
+    { "name": "setup", "description": "One-time setup: shows the new key's image and creates it only after the user allows it." },
+    { "name": "check", "description": "Answer named choice, score or yes/no questions about a text or JSON state while it stays encrypted." },
+    { "name": "check_file", "description": "Check one local file for sensitive data when you ask (advisory, not a gate)." },
+    { "name": "status", "description": "Show this device's key image, where the key lives, and the last connection's security." },
+    { "name": "verify", "description": "Show the last request exactly as it went over the wire, and search it for the user's text." },
+    { "name": "feedback", "description": "Report a wrong answer: the question and the correct answer only, never your text; asks before sending." }
+  ],
+  "compatibility": { "platforms": ["darwin", "win32", "linux"] },
+  "user_config": {
+    "api_url": { "type": "string", "title": "Underseal API URL", "description": "Optional: the Underseal API endpoint (https). Default https://api.underseal.io.", "required": false, "default": "https://api.underseal.io" }
+  }
+}

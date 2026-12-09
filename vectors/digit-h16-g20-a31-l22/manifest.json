@@ -1,0 +1,133 @@
+{
+ "preset": "digit-h16-g20-a31-l22",
+ "public_plan": {
+  "preset": "h16-g20-a31-l22",
+  "layout": "hb-digit-v1",
+  "in_level": 22,
+  "in_scale": 2113011712.9986672,
+  "input": {
+   "kind": "raw-bytes",
+   "layout": "hb-digit-v1",
+   "win_bytes": 256,
+   "windows_per_ct": 1,
+   "cts_per_window": 2,
+   "trace_k": 6,
+   "period": 512,
+   "pad_byte": 0,
+   "packing": "digit.digit_place: window m -> cts 2m (digit A = nib >> 2) and 2m + 1 (digit B = nib & 3) at the shifted placement (digit_slot), values digit.DIGIT_NODES; pad bytes 0",
+   "upload": "c0 coefficients j = 0 mod 2^6 of each ct + its seed",
+   "meta": {
+    "k": "ciphertexts in the request (2 a window)",
+    "layout": "hb-digit-v1",
+    "subset_k": "absent"
+   }
+  },
+  "key_set": "6172ac69b937c997",
+  "rot_levels": {
+   "2": 16,
+   "3": 12,
+   "12": 16,
+   "16": 22,
+   "24": 17,
+   "512": 22,
+   "1024": 11,
+   "2048": 11,
+   "3072": 11,
+   "4096": 22,
+   "8192": 11,
+   "12288": 11,
+   "16384": 11,
+   "32512": 15,
+   "32737": 12,
+   "32767": 21
+  },
+  "relin_top": 22,
+  "order": [
+   "16",
+   "32767",
+   "relin",
+   "512",
+   "24",
+   "2",
+   "12",
+   "32512",
+   "32737",
+   "3",
+   "1024",
+   "2048",
+   "3072",
+   "4096",
+   "8192",
+   "12288",
+   "16384"
+  ],
+  "key_bytes": 315414876,
+  "ct_bytes": 91264,
+  "windows_per_ct": 1
+ },
+ "texts": [
+  "naïve café 😀 tab\t\u0000 中文 naïve café 😀 tab\t\u0000 中文 naïve café 😀 tab\t\u0000 中文 naïve café 😀 tab\t\u0000 中文 naïve café 😀",
+  "\"q\" \\ \"q\" \\ \"q\" \\ "
+ ],
+ "windows": [
+  1,
+  1
+ ],
+ "client": {
+  "master": "babbb6faf3fe08fa81ace9fcf7815461b43cde2b7cdd59ec8e3eda1a5246fe42",
+  "server_key_id": "0585813f0ce0a101"
+ },
+ "payload_meta": {
+  "k": 4,
+  "layout": "hb-digit-v1",
+  "scans": [
+   2,
+   2
+  ],
+  "cts": [
+   {
+    "seed": "2ebaa9fae217faa3f00805efdf894f30cafc5190b5e08087e39c2963394b9bc3",
+    "level": 22,
+    "scale": 2113011712.9986672
+   },
+   {
+    "seed": "e5a935b9a13296d61ae534509c92163796023015852b17371c0d366a17106218",
+    "level": 22,
+    "scale": 2113011712.9986672
+   },
+   {
+    "seed": "efb0a07a4ad0536d5e18a9b88fae1645fab23e46f9fb0ee8c2ddfd210c42b65c",
+    "level": 22,
+    "scale": 2113011712.9986672
+   },
+   {
+    "seed": "491cff687b55e5707cd5bd50ab6214e83dacff6f3cc074be0c534a93d01509ae",
+    "level": 22,
+    "scale": 2113011712.9986672
+   }
+  ]
+ },
+ "sha256": {
+  "packed_slots_f64": "bbc92b319d86bbe7da1d454d4b577c4bc511691183d240871e780ebb4f85f75e",
+  "encoded_coeffs": "45c76c48a5b8aac2791b96af806e05026a1e40e0702bed3c0fb7f5413e7c50eb",
+  "payload": "098ae2e75c30196bce822a0f2618f56c5e39b889e1fd5b6d975b4cdf4c0f57f4"
+ },
+ "payload_bytes": 365773,
+ "decoded": {
+  "windows": [
+   {
+    "window": 0,
+    "sha256": "f75ffe10281db33b790fa171d0fb827db149e72c88a088b4eb57c82f01034c70"
+   },
+   {
+    "window": 1,
+    "sha256": "653cf9c7e81dc2f03d547f3a22445d03444359ccf0232dab82b4fbd784ef1f62"
+   }
+  ]
+ },
+ "served_key_set": {
+  "bytes": 315414876,
+  "sha256": "7f513684a65267a8a81d3dd5abc602bc8542b6b3d6565e5e70fbbc90a66cfe9c",
+  "key_set": "6172ac69b937c997"
+ }
+}

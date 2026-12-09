@@ -1,0 +1,57 @@
+{
+ "about": "RenderState (client/render.go, PROTOCOL.md \"The state plaintext\"): state = the state value's JSON bytes exactly as sent, plaintext = the exact bytes encrypted. A string, or an object of one field holding a string: that string's UTF-8 bytes. Anything else: the state's own bytes, unchanged (the client never rewrites your data).",
+ "cases": [
+  {
+   "state": "{\"text\": \"I was charged twice\"}",
+   "plaintext": "I was charged twice"
+  },
+  {
+   "state": "{\"body\": \"say \\\"hi\\\" \\\\ é\\n\\u0001 中文 🙂\"}",
+   "plaintext": "say \"hi\" \\ é\n\u0001 中文 🙂"
+  },
+  {
+   "state": "{\"text\": \"\"}",
+   "plaintext": ""
+  },
+  {
+   "state": "{\"text\":\"  leading and trailing spaces \\t \"}",
+   "plaintext": "  leading and trailing spaces \t "
+  },
+  {
+   "state": "{\"message\": \"line one\\r\\nline two\"}",
+   "plaintext": "line one\r\nline two"
+  },
+  {
+   "state": "\"a bare JSON string\"",
+   "plaintext": "a bare JSON string"
+  },
+  {
+   "state": "{\"subject\": \"Refund\", \"body\": \"Charged twice\"}",
+   "plaintext": "{\"subject\": \"Refund\", \"body\": \"Charged twice\"}"
+  },
+  {
+   "state": "{ \"z\" :\t\"last\",\n   \"a\" : [ 1 ,2.50, 1e3 ] ,\"n\":null }",
+   "plaintext": "{ \"z\" :\t\"last\",\n   \"a\" : [ 1 ,2.50, 1e3 ] ,\"n\":null }"
+  },
+  {
+   "state": "{\"user\":{\"name\":\"Ann\",\"esc\":\"\\u00e9\\/\"},\"tags\":[\"urgent\",\"billing\"]}",
+   "plaintext": "{\"user\":{\"name\":\"Ann\",\"esc\":\"\\u00e9\\/\"},\"tags\":[\"urgent\",\"billing\"]}"
+  },
+  {
+   "state": "{\"text\": 7}",
+   "plaintext": "{\"text\": 7}"
+  },
+  {
+   "state": "[\"one\", \"two\"]",
+   "plaintext": "[\"one\", \"two\"]"
+  },
+  {
+   "state": "{\"a\":\"x\",\"a\":\"y\"}",
+   "plaintext": "{\"a\":\"x\",\"a\":\"y\"}"
+  },
+  {
+   "state": "12345678901234567890",
+   "plaintext": "12345678901234567890"
+  }
+ ]
+}

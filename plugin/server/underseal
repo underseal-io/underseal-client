@@ -1,0 +1,9 @@
+#!/bin/sh
+# Picks this machine's binary. On Windows the command resolves to underseal.exe next to this file; a hook run by Git
+# Bash (or MSYS/Cygwin) that lands on this script is handed to underseal.exe too.
+d=$(dirname "$0")
+case "$(uname -s)" in Darwin) os=darwin ;; Linux) os=linux ;; MINGW*|MSYS*|CYGWIN*) exec "$d/underseal.exe" "$@" ;; *) echo "underseal: unsupported OS $(uname -s)" >&2; exit 1 ;; esac
+case "$(uname -m)" in arm64|aarch64) arch=arm64 ;; x86_64|amd64) arch=amd64 ;; *) echo "underseal: unsupported CPU $(uname -m)" >&2; exit 1 ;; esac
+b="$d/bin/underseal-$os-$arch"
+[ -x "$b" ] || { echo "underseal: this plugin has no binary for $os/$arch (a source checkout: run tools/build.sh first)" >&2; exit 1; }
+exec "$b" "$@"
